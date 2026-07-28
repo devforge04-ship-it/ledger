@@ -267,6 +267,7 @@
       <div class="hero">
         <div class="label">Available to spend</div>
         <div class="amount display num" id="availAmount">$0<span class="cents">.00</span></div>
+        <div class="sub" id="availSub">Based on what you've entered — not a bank balance.</div>
 
         <button class="history-toggle" id="historyToggleBtn" aria-expanded="false">
           <span>History</span>
@@ -305,6 +306,7 @@
     <!-- LEDGER -->
     <section class="screen" id="screen-ledger">
       <div class="segmented" id="ledgerSeg">
+        <button data-v="all" class="active">All</button>
         <button data-v="expense">Spending</button>
         <button data-v="income">Income</button>
       </div>
@@ -315,18 +317,18 @@
     <section class="screen" id="screen-commit">
       <div class="section-title"><h2>Recurring</h2></div>
       <div class="card" id="recurringList"></div>
-      <div class="section-title"><h2>Dues</h2></div>
+      <div class="section-title"><h2>Dues — you owe</h2></div>
       <div class="card" id="duesList"></div>
-      <div class="section-title"><h2>Lendings</h2></div>
+      <div class="section-title"><h2>Lending — owed to you</h2></div>
       <div class="card" id="lendingList"></div>
     </section>
 
     <!-- GOALS -->
     <section class="screen" id="screen-goals">
-      <div class="section-title"><h2>Savings</h2></div>
+      <div class="section-title"><h2>Savings this period</h2></div>
       <div class="card pad">
         <div class="row" style="border:none;padding:2px 0; cursor:default;">
-          <div class="meta"><div class="name num" id="savingsTotal" style="font-size:22px; font-weight:700;">$0</div><div class="sub">Total saved</div></div>
+          <div class="meta"><div class="name num" id="savingsTotal" style="font-size:22px; font-weight:700;">$0</div><div class="sub">Total saved so far</div></div>
         </div>
       </div>
       <div class="card" id="savingsList" style="margin-top:10px;"></div>
@@ -372,10 +374,10 @@
       <div class="hero" style="margin-top:14px;">
         <div class="label">Estimated remaining balance</div>
         <div class="amount display num" id="planResult">$0</div>
-        <div class="sub">This is a sandbox; won't touch your actual balance unless you apply it.</div>
+        <div class="sub">This is a sandbox — it won't touch your actual balance unless you apply it.</div>
       </div>
-      <button class="btn-primary mint" id="planSaveBtn">Save</button>
-      <button class="btn-ghost" id="planResetBtn">Reset</button>
+      <button class="btn-primary mint" id="planSaveBtn">Save plan</button>
+      <button class="btn-ghost" id="planResetBtn">Reset draft</button>
 
       <div class="section-title"><h2>Saved plans</h2></div>
       <div class="card" id="savedPlansList"></div>
@@ -385,11 +387,11 @@
     <section class="screen" id="screen-insights">
       <div class="mini-header"><button class="back" id="insightsBackBtn">‹</button><h1>Insights</h1></div>
 
-      <div class="section-title" style="margin-top:0;"><h2>This month</h2></div>
+      <div class="section-title" style="margin-top:0;"><h2>Planned vs. actual, this month</h2></div>
       <div class="card pad">
         <div class="compare">
           <div class="col planned"><div class="k">Planned</div><div class="v num" id="insPlanned">$0</div></div>
-          <div class="col actual"><div class="k">Spent</div><div class="v num" id="insActual">$0</div></div>
+          <div class="col actual"><div class="k">Actual spent</div><div class="v num" id="insActual">$0</div></div>
         </div>
         <div class="goal-bar" style="margin-top:16px;"><div class="fill" id="insCompareFill" style="width:0%; background:var(--clay);"></div></div>
         <div class="goal-sub" id="insCompareNote">—</div>
